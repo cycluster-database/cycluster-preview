@@ -144,12 +144,12 @@ async function loadInstantonPlot() {
         svg.call(zoom);
         function draw() {
             const width = host.clientWidth, height = host.clientHeight;
-            bounds = {left: 95, right: width - 18, top: 16, bottom: height - 48};
+            bounds = {left: 95, right: width - 18, top: 16, bottom: height - 60};
             x = d3.scaleSymlog().domain([0, d3.max(points, p => p.x) * 1.5 || 1]).range([bounds.left, bounds.right]);
             y = d3.scaleSymlog().domain([0, d3.max(points, p => p.y) * 2 || 1]).range([bounds.bottom, bounds.top]);
             svg.attr("viewBox", `0 0 ${width} ${height}`);
             clip.attr("x", bounds.left - 6).attr("y", bounds.top - 6).attr("width", bounds.right - bounds.left + 12).attr("height", bounds.bottom - bounds.top + 12);
-            xLabel.attr("x", (bounds.left + bounds.right) / 2).attr("y", height - 4);
+            xLabel.attr("x", (bounds.left + bounds.right) / 2).attr("y", height - 16);
             yLabel.attr("transform", `translate(18,${(bounds.top + bounds.bottom) / 2}) rotate(-90)`);
             zoom.extent([[bounds.left, bounds.top], [bounds.right, bounds.bottom]])
                 .translateExtent([[bounds.left, bounds.top], [bounds.right, bounds.bottom]]);
