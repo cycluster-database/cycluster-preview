@@ -57,7 +57,7 @@ function instantonTickLabels(axis) {
         if (!value || value === 1) { text.text(value); return; }
         const exponent = Math.log10(Math.abs(value));
         const power = Math.abs(exponent - Math.round(exponent)) < 1e-8;
-        const parts = d3.format(".3~g")(value).split("e");
+        const parts = d3.format(".5~g")(value).split("e");
         if (!power && parts.length === 1) { text.text(parts[0]); return; }
         text.text(power ? "10" : `${parts[0]}\u00d710`);
         text.append("tspan").attr("baseline-shift", "super").attr("font-size", ".75em")
@@ -140,11 +140,11 @@ async function loadInstantonPlot() {
             yGrid.attr("transform", `translate(${bounds.left},0)`).call(d3.axisLeft(sy).tickValues(ty).tickSize(bounds.left - bounds.right).tickFormat(""));
             marks.select("circle").attr("cx", p => sx(p.x)).attr("cy", p => sy(p.y));
         }
-        const zoom = d3.zoom().scaleExtent([1, 128]).clickDistance(4).on("zoom", event => update(event.transform));
+        const zoom = d3.zoom().scaleExtent([1, 4096]).clickDistance(4).on("zoom", event => update(event.transform));
         svg.call(zoom);
         function draw() {
             const width = host.clientWidth, height = host.clientHeight;
-            bounds = {left: 65, right: width - 18, top: 16, bottom: height - 48};
+            bounds = {left: 95, right: width - 18, top: 16, bottom: height - 48};
             x = d3.scaleSymlog().domain([0, d3.max(points, p => p.x) * 1.5 || 1]).range([bounds.left, bounds.right]);
             y = d3.scaleSymlog().domain([0, d3.max(points, p => p.y) * 2 || 1]).range([bounds.bottom, bounds.top]);
             svg.attr("viewBox", `0 0 ${width} ${height}`);
