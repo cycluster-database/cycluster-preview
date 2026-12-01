@@ -104,6 +104,8 @@ div.csl-indent {
 
 <link rel="stylesheet" href="files/print.css">
 <link rel="stylesheet" href="files/forms.css">
+<link rel="stylesheet" href="files/catalogue.css">
+<link rel="stylesheet" href="files/instanton-plot.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -169,7 +171,7 @@ div.csl-indent {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
@@ -211,22 +213,9 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul class="collapse">
-  <li><a href="#explore-calabiyau-operators" id="toc-explore-calabiyau-operators" class="nav-link active" data-scroll-target="#explore-calabiyau-operators">Explore Calabi–Yau operators</a></li>
-  <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
-  <li><a href="#supporting-resources" id="toc-supporting-resources" class="nav-link" data-scroll-target="#supporting-resources">Supporting resources</a></li>
-  <li><a href="#latest-updates" id="toc-latest-updates" class="nav-link" data-scroll-target="#latest-updates">Latest updates</a></li>
-  <li><a href="#related-databases-and-software" id="toc-related-databases-and-software" class="nav-link" data-scroll-target="#related-databases-and-software">Related databases and software</a></li>
-  <li><a href="#events-archive" id="toc-events-archive" class="nav-link" data-scroll-target="#events-archive">Events archive</a></li>
-  </ul>
-<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/cycluster/issues/issues" class="toc-action"><i class="bi bi-chat-right"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -241,7 +230,7 @@ div.csl-indent {
 </div>
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -253,13 +242,26 @@ div.csl-indent {
 </header>
 
 
-<section id="explore-calabiyau-operators" class="level2 border border-primary rounded-3 p-4 mb-4">
-<h2 class="anchored" data-anchor-id="explore-calabiyau-operators">Explore Calabi–Yau operators</h2>
-<div class="lead">
-<p>Search the AESZ database of Calabi–Yau differential operators and explore the data associated with each record.</p>
-</div>
-<p><a href="aesz.html" class="btn btn-primary btn-lg">Search the operator database</a></p>
+<section id="instanton-pairs" aria-labelledby="instanton-heading">
+  <div class="instanton-heading">
+    <div><h2 id="instanton-heading" class="anchored">Instanton numbers</h2><p id="instanton-count" aria-live="polite">Loading catalogue...</p></div>
+    <div class="instanton-tools" aria-label="Plot controls">
+      <button id="instanton-zoom-in" type="button" title="Zoom in" aria-label="Zoom in" disabled=""><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+      <button id="instanton-zoom-out" type="button" title="Zoom out" aria-label="Zoom out" disabled=""><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+      <button id="instanton-reset" type="button" title="Reset view" aria-label="Reset view" disabled=""><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+      <a id="instanton-download" title="Download instanton pairs (CSV)" aria-label="Download instanton pairs (CSV)" download="instanton-pairs.csv" hidden=""><i class="bi bi-download" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div id="instanton-plot" class="instanton-canvas">
+    <svg id="instanton-svg" role="group" aria-label="Absolute values of the first and third normalized instanton numbers"></svg>
+    <div id="instanton-popup" hidden=""></div>
+  </div>
+  <div class="instanton-caption"><span>Normalized instanton numbers. Axes: log(1 + |n|). Plot suggested by Duco van Straten.</span><a href="aesz.html">Search operators <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
 </section>
+<script>const apiurl = "/api";</script>
+<script src="files/catalogue-data-source.js"></script>
+<script src="files/d3.min.js"></script>
+<script src="files/instanton-plot.js"></script>
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <p>The new AESZ database provides arithmetic, algebraic, and enumerative information that complements the list of one-parameter Calabi–Yau operators compiled by Gert Almkvist, Christian van Enckevort, Duco van Straten, and Wadim Zudilin <span class="citation" data-cites="AvEvSZ05 vS18">[<a href="#ref-AvEvSZ05" role="doc-biblioref">1</a>, <a href="#ref-vS18" role="doc-biblioref">2</a>]</span>.</p>
@@ -909,7 +911,7 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\
 </div>   
     <div class="nav-footer-center">
 <p><a href="./contributors.html">Contributors</a></p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/cycluster/issues/issues" class="toc-action"><i class="bi bi-chat-right"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.com/cycluster/issues/issues" class="toc-action"><i class="bi bi-chat-right"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><a href="./impressum.html">Impressum</a> | <a href="./datenschutz.html">Datenschutzhinweis</a></p>
 </div>
