@@ -48,14 +48,14 @@
     "href": "index.html",
     "title": "CYCluster",
     "section": "",
-    "text": "Loading catalogue...\n    \n      \n      \n      \n      \n    \n  \n  \n    \n    \n  \n  Normalized instanton numbers. Axes: log(1 + |n|). Plot suggested by Duco van Straten.Search operators"
+    "text": "The new AESZ database provides arithmetic, algebraic, and enumerative information that complements the list of one-parameter Calabi–Yau operators compiled by Gert Almkvist, Christian van Enckevort, Duco van Straten, and Wadim Zudilin [1, 2].\nThe main additions are Euler factors of the Hasse–Weil zeta function, calculated following [3] to identify rank-two attractor points and test Langlands-type conjectures. Further additions include rational and integral monodromy structures.\n\n  \n    Loading catalogue...\n    \n      \n      \n      \n      \n    \n  \n  \n    \n    \n  \n  Normalized instanton numbers. Axes: log(1 + |n|). Plot suggested by Duco van Straten.Search operators"
   },
   {
     "objectID": "index.html#about",
     "href": "index.html#about",
     "title": "CYCluster",
-    "section": "About",
-    "text": "About\nThe new AESZ database provides arithmetic, algebraic, and enumerative information that complements the list of one-parameter Calabi–Yau operators compiled by Gert Almkvist, Christian van Enckevort, Duco van Straten, and Wadim Zudilin [1, 2].\nThe main additions are Euler factors of the Hasse–Weil zeta function, calculated following [3] to identify rank-two attractor points and test Langlands-type conjectures. Further additions include rational and integral monodromy structures."
+    "section": "",
+    "text": "The new AESZ database provides arithmetic, algebraic, and enumerative information that complements the list of one-parameter Calabi–Yau operators compiled by Gert Almkvist, Christian van Enckevort, Duco van Straten, and Wadim Zudilin [1, 2].\nThe main additions are Euler factors of the Hasse–Weil zeta function, calculated following [3] to identify rank-two attractor points and test Langlands-type conjectures. Further additions include rational and integral monodromy structures.\n\n  \n    Loading catalogue...\n    \n      \n      \n      \n      \n    \n  \n  \n    \n    \n  \n  Normalized instanton numbers. Axes: log(1 + |n|). Plot suggested by Duco van Straten.Search operators"
   },
   {
     "objectID": "index.html#supporting-resources",
