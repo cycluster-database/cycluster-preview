@@ -22,8 +22,7 @@ if (preview && !location.hostname.endsWith("github.io")) {
 
 function getCatalogue() {
     if (!catalogue) {
-        let files = [1, 2, 3, 4].map(n => `theta_degree${n}_operators.json`);
-        files.push("theta_degree5_operators_normalized.json");
+        let files = [1, 2, 3, 4, 5].map(n => `theta_degree${n}_operators.json`);
         catalogue = Promise.all(files.map(name => fetch(`data/operators/${name}`).then(r => {
             if (!r.ok) throw new Error(`Cannot load ${name}`);
             return r.json();

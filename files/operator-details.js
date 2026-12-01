@@ -134,7 +134,7 @@ async function renderExtra(row) {
     const extra = document.getElementById("extra-data");
     const end = document.getElementById("relations-and-references");
     const [coverage, definitions] = await Promise.all([
-        readData("operators/coverage.json"), readData("page_definitions.json")
+        readData("coverage.json"), readData("page_definitions.json")
     ]);
     const available = coverage[row.nn] || {};
     const refs = new Set(row.references_list || []);

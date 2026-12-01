@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AESZ continuation paths</title>
+<style>
+  :root {
+    color-scheme: light;
+    --blue: #2f6fdd;
+    --red: #c5221f;
+    --green: #188038;
+    --ink: #111;
+    --muted: #667085;
+    --grid: #98a2b3;
+  }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff;
+    color: var(--ink);
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  button, select {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover { background: #f8fafc; }
+  button:disabled { color: #98a2b3; cursor: default; }
+  .hint { color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .wrap { position: relative; }
+  svg { width: 100%; height: min(760px, calc(100vh - 54px)); display: block; touch-action: none; cursor: grab; }
+  svg.dragging { cursor: grabbing; }
+  .axis { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 6 6; }
+  .loop { fill: none; stroke: var(--blue); stroke-width: 1.45; }
+  .singularity { fill: var(--red); stroke: white; stroke-width: 1.2; cursor: pointer; }
+  .base { fill: var(--green); cursor: pointer; }
+  .boundary { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+  .label { font-size: 13px; fill: var(--ink); pointer-events: none; }
+  .small-label { font-size: 11px; fill: #475467; pointer-events: none; }
+  .tooltip {
+    position: absolute;
+    display: none;
+    min-width: 170px;
+    max-width: 330px;
+    padding: 8px 10px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 8px 24px rgba(16,24,40,0.12);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  .tooltip b { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <label for="loop-select">Loop</label>
+  <select id="loop-select"><option value="finite">Finite loops</option><option value="all">All loops</option></select>
+  <button id="fit-finite">Fit finite</button>
+  <button id="fit">Fit all</button>
+  <button id="reset">Reset</button>
+  <span class="hint">Wheel or trackpad zooms; tooltips show singular points.</span>
+</div>
+<div class="wrap">
+<svg id="plane" viewBox="0 0 1100 760" role="img" aria-label="AESZ continuation paths">
+  <defs>
+    <marker id="arrow-finite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fdd"></path></marker>
+    <marker id="arrow-infinity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111"></path></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="1100" height="760" fill="white"></rect>
+  <g id="drawing"></g>
+</svg>
+<div id="tooltip" class="tooltip"></div>
+</div>
+<script>
+const data = {"width": 1100, "height": 760, "points": [{"index": 0, "label": "s0", "matrix": "M0", "x": 0.0, "y": 0.0, "value": "0", "plotX": 0.0, "plotY": 0.0}, {"index": 1, "label": "s1", "matrix": "M8", "x": 0.00622715809008932, "y": 0.0, "value": "0.006227158090089320?", "plotX": 8.333333331222489, "plotY": 0.0}, {"index": 2, "label": "s2", "matrix": "M7", "x": 0.06495219768652757, "y": 0.0, "value": "0.06495219768652758?", "plotX": 86.92059942700584, "plotY": 0.0}, {"index": 3, "label": "s3", "matrix": "M6", "x": 0.20121605658837804, "y": 0.0, "value": "0.2012160565883781?", "plotX": 269.2721859452632, "plotY": 0.0}, {"index": 4, "label": "s4", "matrix": "M1", "x": -0.5, "y": 0.0, "value": "-0.50000000000000000?", "plotX": -669.1120741325968, "plotY": 0.0}, {"index": 5, "label": "s5", "matrix": "M5", "x": 1.3739271071360903, "y": 0.0, "value": "1.373927107136091?", "plotX": 1838.622432725656, "plotY": 0.0}, {"index": 6, "label": "s6", "matrix": "M2", "x": -1.8354310289605489, "y": 0.0, "value": "-1.835431028960549?", "plotX": -2456.218125430238, "plotY": 0.0}, {"index": 7, "label": "s7", "matrix": "M4", "x": -3.4709091073392333, "y": -0.6502461461334192, "value": "-3.470909107339234? - 0.6502461461334193?*I", "plotX": -4644.854383874949, "plotY": -870.1750950721196}, {"index": 8, "label": "s8", "matrix": "M3", "x": -3.4709091073392333, "y": 0.6502461461334192, "value": "-3.470909107339234? + 0.6502461461334193?*I", "plotX": -4644.854383874949, "plotY": 870.1750950721196}], "basepoint": {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, "loops": [{"label": "M0", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000373629485, "y": 1.537370875516, "plotX": 0.4999999993308879, "plotY": 2057.3468304551143, "value": "384342718879/250000000000*I + 74725897/200000000000"}, {"x": -0.25, "y": 1.53089094472, "plotX": -334.5560370662984, "plotY": 2048.6752305848195, "value": "19136136809/12500000000*I - 1/4"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M1", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": -0.25, "y": 1.53089094472, "plotX": -334.5560370662984, "plotY": 2048.6752305848195, "value": "19136136809/12500000000*I - 1/4"}, {"x": -1.048491000101, "y": 1.640159796746, "plotX": -1403.1159755738815, "plotY": 2194.9014470192287, "value": "820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -1.167715514481, "y": 1.581279877824, "plotX": -1562.6650997823886, "plotY": 2116.1069176699116, "value": "24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M2", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.167715514481, "y": 1.581279877824, "plotX": -1562.6650997823886, "plotY": 2116.1069176699116, "value": "24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -2.177521845079, "y": 1.521458101699, "plotX": -2914.0123164596976, "plotY": 2036.0519722673228, "value": "1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -2.782435038482, "y": 0.0, "plotX": -3723.521759475805, "plotY": 0.0, "value": "-1391217519241/500000000000"}, {"x": -2.177521845079, "y": -1.521458101699, "plotX": -2914.0123164596976, "plotY": -2036.0519722673228, "value": "-1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M3", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -2.177521845079, "y": -1.521458101699, "plotX": -2914.0123164596976, "plotY": -2036.0519722673228, "value": "-1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -2.782435038482, "y": 0.0, "plotX": -3723.521759475805, "plotY": 0.0, "value": "-1391217519241/500000000000"}, {"x": -2.177521845079, "y": 1.521458101699, "plotX": -2914.0123164596976, "plotY": 2036.0519722673228, "value": "1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -2.986425485891, "y": 2.006800286186, "plotX": -3996.50670221395, "plotY": 2685.5486037196065, "value": "1003400143093/500000000000*I - 2986425485891/1000000000000"}, {"x": -4.452196730591, "y": 1.713646037246, "plotX": -5958.03717770422, "plotY": 2293.2425086215526, "value": "856823018623/500000000000*I - 4452196730591/1000000000000"}, {"x": -4.690914856072, "y": 1.229065701348, "plotX": -6277.495537851495, "plotY": 1644.76540134839, "value": "307266425337/250000000000*I - 586364357009/125000000000"}, {"x": -4.672794950842, "y": 0.0, "plotX": -6253.247043108433, "plotY": 0.0, "value": "-2336397475421/500000000000"}, {"x": -2.782435038482, "y": 0.0, "plotX": -3723.521759475805, "plotY": 0.0, "value": "-1391217519241/500000000000"}, {"x": -2.177521845079, "y": -1.521458101699, "plotX": -2914.0123164596976, "plotY": -2036.0519722673228, "value": "-1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M4", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -2.177521845079, "y": -1.521458101699, "plotX": -2914.0123164596976, "plotY": -2036.0519722673228, "value": "-1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -2.782435038482, "y": 0.0, "plotX": -3723.521759475805, "plotY": 0.0, "value": "-1391217519241/500000000000"}, {"x": -4.672794950842, "y": 0.0, "plotX": -6253.247043108433, "plotY": 0.0, "value": "-2336397475421/500000000000"}, {"x": -4.690914856072, "y": -1.229065701348, "plotX": -6277.495537851495, "plotY": -1644.76540134839, "value": "-307266425337/250000000000*I - 586364357009/125000000000"}, {"x": -4.452196730591, "y": -1.713646037246, "plotX": -5958.03717770422, "plotY": -2293.2425086215526, "value": "-856823018623/500000000000*I - 4452196730591/1000000000000"}, {"x": -2.986425485891, "y": -2.006800286186, "plotX": -3996.50670221395, "plotY": -2685.5486037196065, "value": "-1003400143093/500000000000*I - 2986425485891/1000000000000"}, {"x": -2.177521845079, "y": -1.521458101699, "plotX": -2914.0123164596976, "plotY": -2036.0519722673228, "value": "-1521458101699/1000000000000*I - 2177521845079/1000000000000"}, {"x": -1.167715514481, "y": -1.581279877824, "plotX": -1562.6650997823886, "plotY": -2116.1069176699116, "value": "-24707498091/15625000000*I - 1167715514481/1000000000000"}, {"x": -1.048491000101, "y": -1.640159796746, "plotX": -1403.1159755738815, "plotY": -2194.9014470192287, "value": "-820079898373/500000000000*I - 1048491000101/1000000000000"}, {"x": -0.25, "y": -1.53089094472, "plotX": -334.5560370662984, "plotY": -2048.6752305848195, "value": "-19136136809/12500000000*I - 1/4"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M5", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.133084127138, "y": -1.542932286893, "plotX": 178.09639268686678, "plotY": -2064.789245458252, "value": "-1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.787571581862, "y": -1.602730778046, "plotX": 1053.9473093351462, "plotY": -2144.8130303490193, "value": "-801365389023/500000000000*I + 393785790931/500000000000"}, {"x": 0.889443485689, "y": -1.650918863193, "plotX": 1190.2747510661868, "plotY": -2209.2994895513943, "value": "-1650918863193/1000000000000*I + 889443485689/1000000000000"}, {"x": 2.185796918346, "y": -1.446515793433, "plotX": 2925.0862193342605, "plotY": -1935.7623656190272, "value": "-1446515793433/1000000000000*I + 1092898459173/500000000000"}, {"x": 2.351288859521, "y": -1.229065701348, "plotX": 3146.5515313579285, "plotY": -1644.76540134839, "value": "-307266425337/250000000000*I + 2351288859521/1000000000000"}, {"x": 2.663085261166, "y": 0.0, "plotX": 3563.805005381461, "plotY": 0.0, "value": "1331542630583/500000000000"}, {"x": 2.351288859521, "y": 1.229065701348, "plotX": 3146.5515313579285, "plotY": 1644.76540134839, "value": "307266425337/250000000000*I + 2351288859521/1000000000000"}, {"x": 2.185796918346, "y": 1.446515793433, "plotX": 2925.0862193342605, "plotY": 1935.7623656190272, "value": "1446515793433/1000000000000*I + 1092898459173/500000000000"}, {"x": 0.889443485689, "y": 1.650918863193, "plotX": 1190.2747510661868, "plotY": 2209.2994895513943, "value": "1650918863193/1000000000000*I + 889443485689/1000000000000"}, {"x": 0.787571581862, "y": 1.602730778046, "plotX": 1053.9473093351462, "plotY": 2144.8130303490193, "value": "801365389023/500000000000*I + 393785790931/500000000000"}, {"x": 0.787571581862, "y": -1.602730778046, "plotX": 1053.9473093351462, "plotY": -2144.8130303490193, "value": "-801365389023/500000000000*I + 393785790931/500000000000"}, {"x": 0.133084127138, "y": -1.542932286893, "plotX": 178.09639268686678, "plotY": -2064.789245458252, "value": "-1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M6", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.133084127138, "y": -1.542932286893, "plotX": 178.09639268686678, "plotY": -2064.789245458252, "value": "-1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.787571581862, "y": -1.602730778046, "plotX": 1053.9473093351462, "plotY": -2144.8130303490193, "value": "-801365389023/500000000000*I + 393785790931/500000000000"}, {"x": 0.787571581862, "y": 1.602730778046, "plotX": 1053.9473093351462, "plotY": 2144.8130303490193, "value": "801365389023/500000000000*I + 393785790931/500000000000"}, {"x": 0.133084127138, "y": 1.542932286893, "plotX": 178.09639268686678, "plotY": 2064.789245458252, "value": "1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.133084127138, "y": -1.542932286893, "plotX": 178.09639268686678, "plotY": -2064.789245458252, "value": "-1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M7", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.133084127138, "y": -1.542932286893, "plotX": 178.09639268686678, "plotY": -2064.789245458252, "value": "-1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.133084127138, "y": 1.542932286893, "plotX": 178.09639268686678, "plotY": 2064.789245458252, "value": "1542932286893/1000000000000*I + 66542063569/500000000000"}, {"x": 0.035589677888, "y": 1.538348120681, "plotX": 47.62696637870139, "plotY": 2058.6546035336924, "value": "1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M8", "infinity": false, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.035589677888, "y": -1.538348120681, "plotX": 47.62696637870139, "plotY": -2058.6546035336924, "value": "-1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.035589677888, "y": 1.538348120681, "plotX": 47.62696637870139, "plotY": 2058.6546035336924, "value": "1538348120681/1000000000000*I + 556088717/15625000000"}, {"x": 0.00348720853, "y": 1.5374522154, "plotX": 4.666666664882368, "plotY": 2057.4556814521, "value": "7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.00348720853, "y": -1.5374522154, "plotX": 4.666666664882368, "plotY": -2057.4556814521, "value": "-7687261077/5000000000*I + 348720853/100000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}, {"label": "M9", "infinity": true, "vertices": [{"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 4.999726108475, "y": -10.59816573795, "plotX": 6690.754213073208, "plotY": -14182.721317841495, "value": "-211963314759/20000000000*I + 199989044339/40000000000"}, {"x": -12.94996493751, "y": 0.23490678068, "plotX": -17329.955798563442, "plotY": 314.3579264972116, "value": "5872669517/25000000000*I - 1294996493751/100000000000"}, {"x": 5.406596587655, "y": 10.36325895727, "plotX": 7235.238113528114, "plotY": 13868.363391344285, "value": "1036325895727/100000000000*I + 1081319317531/200000000000"}, {"x": 4.999726108475, "y": -10.59816573795, "plotX": 6690.754213073208, "plotY": -14182.721317841495, "value": "-211963314759/20000000000*I + 199989044339/40000000000"}, {"x": 0.000373629485, "y": -1.537370875516, "plotX": 0.4999999993308879, "plotY": -2057.3468304551143, "value": "-384342718879/250000000000*I + 74725897/200000000000"}, {"x": 0.000747258971, "y": 0.0, "plotX": 1.0, "plotY": 0.0, "value": "747258971/1000000000000"}]}], "plot": {"type": "linear", "center": "0", "unit": 0.000747258971}};
+const svg = document.getElementById('plane');
+const drawing = document.getElementById('drawing');
+const tooltip = document.getElementById('tooltip');
+const fitButton = document.getElementById('fit');
+const fitFiniteButton = document.getElementById('fit-finite');
+const resetButton = document.getElementById('reset');
+const loopSelect = document.getElementById('loop-select');
+data.loops.forEach(loop => {
+  const option = document.createElement('option');
+  option.value = loop.label;
+  option.textContent = loop.label + (loop.infinity ? ' (infinity)' : '');
+  loopSelect.appendChild(option);
+});
+let W = data.width;
+let H = data.height;
+let view = {cx: 0, cy: 0, scale: 1, fitScale: 1};
+let dragging = null;
+let pinned = null;
+
+function boundsFor(indices = null, includeBoundary = true) {
+  const pts = indices ? indices.map(i => data.points[i]) : data.points;
+  const paths = indices ? [] : data.loops.filter(loop => includeBoundary || !loop.infinity).flatMap(loop => loop.vertices);
+  let xs = pts.concat(paths).map(p => p.plotX).concat([data.basepoint.plotX]);
+  let ys = pts.concat(paths).map(p => p.plotY).concat([data.basepoint.plotY]);
+  let minX = Math.min(...xs), maxX = Math.max(...xs);
+  let minY = Math.min(...ys), maxY = Math.max(...ys);
+  const span = Math.max(maxX - minX, maxY - minY, 1e-12);
+  minX -= 0.08 * span; maxX += 0.08 * span;
+  minY -= 0.08 * span; maxY += 0.08 * span;
+  return {minX, maxX, minY, maxY};
+}
+
+function fitBounds(bounds) {
+  view.cx = (bounds.minX + bounds.maxX) / 2;
+  view.cy = (bounds.minY + bounds.maxY) / 2;
+  view.scale = Math.min((W - 90) / Math.max(bounds.maxX - bounds.minX, 1e-12),
+                        (H - 90) / Math.max(bounds.maxY - bounds.minY, 1e-12));
+  view.fitScale = view.scale;
+  draw();
+}
+
+function screen(point) {
+  return [W / 2 + (point.plotX - view.cx) * view.scale,
+          H / 2 - (point.plotY - view.cy) * view.scale];
+}
+
+function plotFromScreen(x, y) {
+  return {plotX: view.cx + (x - W / 2) / view.scale,
+           plotY: view.cy - (y - H / 2) / view.scale};
+}
+
+function svgPoint(event) {
+  const rect = svg.getBoundingClientRect();
+  return {x: (event.clientX - rect.left) * W / rect.width,
+           y: (event.clientY - rect.top) * H / rect.height};
+}
+
+function el(name, attrs = {}, text = null) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (text !== null) node.textContent = text;
+  drawing.appendChild(node);
+  return node;
+}
+
+function pointInfo(point, role = 'singularity') {
+  if (role === 'basepoint') {
+    return `<b>basepoint</b><br>z = ${data.basepoint.value}`;
+  }
+  return `<b>${point.label}</b> &nbsp; ${point.matrix}<br>z = ${point.value}`;
+}
+
+function showTooltip(html, event) {
+  tooltip.innerHTML = html;
+  tooltip.style.display = 'block';
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  const rect = svg.getBoundingClientRect();
+  tooltip.style.left = `${event.clientX - rect.left + 14}px`;
+  tooltip.style.top = `${event.clientY - rect.top + 14}px`;
+}
+
+function hideTooltip() {
+  if (pinned === null) tooltip.style.display = 'none';
+}
+
+function nearestScreenDistances() {
+  return data.points.map((p, i) => {
+    const [x0, y0] = screen(p);
+    let nearest = Infinity;
+    data.points.forEach((q, j) => {
+      if (i === j) return;
+      const [x1, y1] = screen(q);
+      nearest = Math.min(nearest, Math.hypot(x0 - x1, y0 - y1));
+    });
+    return nearest;
+  });
+}
+
+function draw() {
+  drawing.innerHTML = '';
+  const xAxisA = screen({plotX: view.cx - W / view.scale, plotY: 0});
+  const xAxisB = screen({plotX: view.cx + W / view.scale, plotY: 0});
+  const yAxisA = screen({plotX: 0, plotY: view.cy - H / view.scale});
+  const yAxisB = screen({plotX: 0, plotY: view.cy + H / view.scale});
+  el('line', {class: 'axis', x1: xAxisA[0], y1: xAxisA[1], x2: xAxisB[0], y2: xAxisB[1]});
+  el('line', {class: 'axis', x1: yAxisA[0], y1: yAxisA[1], x2: yAxisB[0], y2: yAxisB[1]});
+
+  data.loops.forEach(loop => {
+    const selection = loopSelect.value;
+    if (selection !== 'all' && !(selection === 'finite' && !loop.infinity) && selection !== loop.label) return;
+    const arrow = loop.infinity ? 'arrow-infinity' : 'arrow-finite';
+    const vertices = loop.vertices.map(screen);
+    if (vertices.length < 2) return;
+    let d = `M ${vertices[0].join(' ')}`;
+    for (const point of vertices.slice(1)) d += ` L ${point.join(' ')}`;
+    const path = el('path', {class: loop.infinity ? 'boundary' : 'loop',
+      'data-loop': loop.label, d});
+    const length = path.getTotalLength();
+    if (length > 0) [0.2, 0.5, 0.8].forEach(fraction => {
+      const at = fraction * length;
+      const a = path.getPointAtLength(Math.max(0, at - 1));
+      const b = path.getPointAtLength(Math.min(length, at + 1));
+      el('line', {x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        stroke: loop.infinity ? '#111' : '#2f6fdd', 'stroke-width': 1.45,
+        'marker-end': `url(#${arrow})`});
+    });
+  });
+
+  const base = screen(data.basepoint);
+  const distances = nearestScreenDistances();
+  el('rect', {class: 'base', x: base[0] - 6, y: base[1] - 6, width: 12, height: 12})
+    .addEventListener('pointerenter', e => showTooltip(pointInfo(null, 'basepoint'), e));
+
+  data.points.forEach((point, i) => {
+    const p = screen(point);
+    const r = 13;
+    const group = el('g', {tabindex: '0'});
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('class', 'singularity');
+    dot.setAttribute('cx', p[0]);
+    dot.setAttribute('cy', p[1]);
+    dot.setAttribute('r', 4.8);
+    group.appendChild(dot);
+    drawing.appendChild(group);
+
+    group.addEventListener('pointerenter', e => showTooltip(pointInfo(point), e));
+    group.addEventListener('pointermove', moveTooltip);
+    group.addEventListener('pointerleave', hideTooltip);
+    group.addEventListener('click', e => {
+      pinned = pinned === point.index ? null : point.index;
+      showTooltip(pointInfo(point), e);
+      e.stopPropagation();
+    });
+    group.addEventListener('dblclick', e => {
+      focusBounds(boundsFor([point.index], false));
+      e.stopPropagation();
+    });
+
+    const zoomRatio = view.scale / view.fitScale;
+    const showLabel = distances[i] > 52 || zoomRatio > 3.2 || pinned === point.index;
+    if (showLabel) {
+      const left = Math.abs(p[0] + r + 5 - base[0]) < 26 && Math.abs(p[1] - base[1]) < 24;
+      const x = p[0] + (left ? -r - 5 : r + 5), anchor = left ? 'end' : 'start';
+      el('text', {class: 'label', x, y: p[1] - 3, 'text-anchor': anchor}, point.label);
+      el('text', {class: 'small-label', x, y: p[1] + 11, 'text-anchor': anchor}, point.matrix);
+    }
+  });
+}
+
+function focusBounds(bounds) {
+  fitBounds(bounds);
+  view.scale *= 1.8;
+  view.fitScale = Math.min(view.fitScale, view.scale / 1.8);
+  draw();
+}
+
+fitButton.addEventListener('click', () => { loopSelect.value = 'all'; fitBounds(boundsFor(null, true)); });
+fitFiniteButton.addEventListener('click', () => { loopSelect.value = 'finite'; fitBounds(boundsFor(null, false)); });
+resetButton.addEventListener('click', () => { loopSelect.value = 'finite'; fitBounds(boundsFor(null, false)); });
+loopSelect.addEventListener('change', () => {
+  const chosen = data.loops.find(loop => loop.label === loopSelect.value);
+  fitBounds(boundsFor(null, loopSelect.value === 'all' || !!chosen?.infinity));
+});
+
+svg.addEventListener('wheel', event => {
+  event.preventDefault();
+  const mouse = svgPoint(event);
+  const before = plotFromScreen(mouse.x, mouse.y);
+  const factor = event.deltaY < 0 ? 1.08 : 1 / 1.08;
+  view.scale = Math.max(1e-12, view.scale * factor);
+  view.cx = before.plotX - (mouse.x - W / 2) / view.scale;
+  view.cy = before.plotY + (mouse.y - H / 2) / view.scale;
+  draw();
+}, {passive: false});
+
+svg.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  dragging = {x: event.clientX, y: event.clientY, cx: view.cx, cy: view.cy};
+  svg.classList.add('dragging');
+});
+window.addEventListener('pointermove', event => {
+  if (!dragging) return;
+  view.cx = dragging.cx - (event.clientX - dragging.x) / view.scale;
+  view.cy = dragging.cy + (event.clientY - dragging.y) / view.scale;
+  draw();
+});
+window.addEventListener('pointerup', () => {
+  dragging = null;
+  svg.classList.remove('dragging');
+});
+svg.addEventListener('click', () => {
+  pinned = null;
+  tooltip.style.display = 'none';
+});
+function resizeCanvas() {
+  const rect = svg.getBoundingClientRect();
+  W = Math.max(1, rect.width);
+  H = Math.max(1, rect.height);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const background = document.getElementById('background');
+  background.setAttribute('width', W);
+  background.setAttribute('height', H);
+  const chosen = data.loops.find(loop => loop.label === loopSelect.value);
+  fitBounds(boundsFor(null, loopSelect.value === 'all' || !!chosen?.infinity));
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+</script>
+</body>
+</html>

@@ -7934,15 +7934,15 @@
       "euler_factors": "w2_4.3.15"
     }
   },
-  "4.6.41": {
+  "4.6.54": {
     "order": 4,
-    "monodromies": "monodromies/order_4/4.6.41.json",
-    "monodromy_paths": "monodromy_paths/order_4/4.6.41.html",
+    "monodromies": "monodromies/order_4/4.6.54.json",
+    "monodromy_paths": "monodromy_paths/order_4/4.6.54.html",
     "monodromy_coefficient_field": "Q",
-    "integral_monodromies": "integral_monodromies/order_4/4.6.41.json",
+    "integral_monodromies": "integral_monodromies/order_4/4.6.54.json",
     "integral_monodromy_status": "available",
     "path_diagram_type": "recorded",
-    "euler_factors": "euler_factors/order_4/4.6.41.json"
+    "euler_factors": "euler_factors/order_4/4.6.54.json"
   },
   "4.8.89": {
     "order": 4,
@@ -14630,5 +14630,401 @@
     "numbering": "provisional",
     "monodromy_coefficient_field": "Q",
     "monodromy_source": "analytic_continuation"
+  },
+  "4.4.78": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.4.78.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.4.78.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.4.78.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.4.78.json"
+  },
+  "4.4.79": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.4.79.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.4.79.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.4.79.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.4.79.json"
+  },
+  "4.4.80": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.4.80.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.4.80.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.4.80.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.4.80.json"
+  },
+  "4.4.81": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.4.81.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.4.81.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.4.81.json"
+  },
+  "4.5.153": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.5.153.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.5.153.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.5.153.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.5.153.json"
+  },
+  "4.5.154": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.5.154.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.5.154.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.5.154.json"
+  },
+  "4.7.25": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.25.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.25.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.7.25.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.7.25.json"
+  },
+  "4.7.26": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.26.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.26.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.7.26.json"
+  },
+  "4.7.27": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.27.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.27.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.7.27.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.7.27.json"
+  },
+  "4.7.28": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.28.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.28.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.7.28.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.7.28.json"
+  },
+  "4.7.29": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.29.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.29.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.7.29.json"
+  },
+  "4.8.90": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.90.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.90.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.90.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.90.json"
+  },
+  "4.6.53": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.6.53.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.6.53.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.6.53.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.6.53.json"
+  },
+  "4.8.91": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.91.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.91.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.91.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.91.json"
+  },
+  "4.8.92": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.92.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.92.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.92.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.92.json"
+  },
+  "4.8.93": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.93.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.93.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.93.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.93.json"
+  },
+  "4.8.94": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.94.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.94.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.94.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.94.json"
+  },
+  "4.8.98": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.98.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.98.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.98.json",
+    "integral_monodromy_status": "available",
+    "monodromy_basis_note": "The displayed monodromies use an additional logarithmic change of basis, given below.",
+    "integral_basis_shift_tex": "\\log z\\mapsto\\log z+ \\log\\left(2\\right)",
+    "euler_factors": "euler_factors/order_4/4.8.98.json"
+  },
+  "4.9.16": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.9.16.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.9.16.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.9.16.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.9.16.json"
+  },
+  "4.10.12": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.10.12.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.10.12.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.10.12.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.10.12.json"
+  },
+  "4.11.22": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.11.22.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.11.22.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.11.22.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.11.22.json"
+  },
+  "4.11.23": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.11.23.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.11.23.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.11.23.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.11.23.json"
+  },
+  "4.11.24": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.11.24.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.11.24.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.11.24.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.11.24.json"
+  },
+  "4.11.26": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.11.26.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.11.26.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "monodromy_basis_note": "The displayed monodromies use an additional logarithmic change of basis, given below.",
+    "integral_basis_shift_tex": "\\log z\\mapsto\\log z+ \\log\\left(2\\right)",
+    "euler_factors": "euler_factors/order_4/4.11.26.json"
+  },
+  "4.12.20": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.12.20.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.12.20.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.12.20.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.12.20.json"
+  },
+  "4.12.21": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.12.21.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.12.21.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.12.21.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.12.21.json"
+  },
+  "4.14.14": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.14.14.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.14.14.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.14.14.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.14.14.json"
+  },
+  "4.14.15": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.14.15.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.14.15.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.14.15.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.14.15.json"
+  },
+  "4.5.155": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.5.155.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.5.155.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.5.155.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.5.155.json"
+  },
+  "4.8.95": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.95.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.95.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.8.95.json"
+  },
+  "4.8.96": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.96.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.96.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.96.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.96.json"
+  },
+  "4.9.17": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.9.17.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.9.17.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.9.17.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.9.17.json"
+  },
+  "4.9.18": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.9.18.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.9.18.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.9.18.json",
+    "integral_monodromy_status": "available",
+    "monodromy_basis_note": "The displayed monodromies use an additional logarithmic change of basis, given below.",
+    "integral_basis_shift_tex": "\\log z\\mapsto\\log z+ 2 \\, \\log\\left(3\\right)",
+    "euler_factors": "euler_factors/order_4/4.9.18.json"
+  },
+  "4.10.13": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.10.13.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.10.13.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.10.13.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.10.13.json"
+  },
+  "4.11.25": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.11.25.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.11.25.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.11.25.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.11.25.json"
+  },
+  "4.4.82": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.4.82.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.4.82.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.4.82.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.4.82.json"
+  },
+  "4.7.31": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.31.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.31.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.7.31.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.7.31.json"
+  },
+  "4.8.97": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.8.97.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.8.97.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": "integral_monodromies/order_4/4.8.97.json",
+    "integral_monodromy_status": "available",
+    "euler_factors": "euler_factors/order_4/4.8.97.json"
+  },
+  "4.7.30": {
+    "order": 4,
+    "monodromies": "monodromies/order_4/4.7.30.json",
+    "monodromy_coefficient_field": "Q",
+    "monodromy_paths": "monodromy_paths/order_4/4.7.30.html",
+    "path_diagram_type": "recorded",
+    "integral_monodromies": null,
+    "integral_monodromy_status": "none",
+    "euler_factors": "euler_factors/order_4/4.7.30.json"
   }
 }
