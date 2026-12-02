@@ -125215,5 +125215,70 @@
       18535,
       635996
     ]
+  ],
+  "prime_coordinate_models": [
+    {
+      "prime": 13,
+      "coordinate_map": {
+        "numerator": [
+          0,
+          -13
+        ],
+        "denominator": [
+          13,
+          11
+        ]
+      },
+      "coordinate_tex": "w=\\frac{-13z}{13+11z}",
+      "equivalent_operator": "4.8.35",
+      "euler_factors": [
+        [
+          1,
+          60,
+          154
+        ],
+        [
+          2,
+          -65,
+          365
+        ],
+        [
+          3,
+          -12,
+          244
+        ],
+        [
+          6,
+          -10,
+          126
+        ],
+        [
+          8,
+          79,
+          392
+        ],
+        [
+          9,
+          -30,
+          154
+        ],
+        [
+          10,
+          27,
+          202
+        ],
+        [
+          11,
+          45,
+          184
+        ],
+        [
+          12,
+          -19,
+          126
+        ]
+      ],
+      "infinity_euler_factor": null
+    }
   ]
 }

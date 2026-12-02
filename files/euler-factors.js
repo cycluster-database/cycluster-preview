@@ -115,6 +115,21 @@ function inverseMod(value, p) {
     return (a%p+p)%p;
 }
 
+function fibreResidue(fibre, prime, coordinate) {
+    let n = fibre?.n ?? 1n, d = fibre?.d ?? 0n, p = BigInt(prime);
+    if (coordinate) {
+        let degree = Math.max(coordinate.numerator.length, coordinate.denominator.length)-1;
+        let evaluate = coefficients => coefficients.reduce((sum, c, i) =>
+            sum + BigInt(c)*n**BigInt(i)*d**BigInt(degree-i), 0n);
+        let numerator = evaluate(coordinate.numerator), denominator = evaluate(coordinate.denominator);
+        if (numerator === 0n && denominator === 0n) throw new Error("Undefined coordinate change.");
+        if (denominator === 0n) [n, d] = [1n, 0n];
+        else ({n, d} = rational(`${numerator}/${denominator}`));
+    }
+    if (d%p === 0n) return "infinity";
+    return Number((n%p+p)%p*inverseMod((d%p+p)%p, p)%p);
+}
+
 function setupEuler(row, available) {
     let details = document.getElementById("euler");
     details.addEventListener("toggle", async () => {
@@ -126,18 +141,30 @@ function setupEuler(row, available) {
             let factors = available.euler_factorizations ? await readData(available.euler_factorizations) : null;
             let infinity = new Map((data.infinity_euler_factors || []).map(([p, ...coefficients]) => [p, ["infinity", ...coefficients]]));
             let byPrime = new Map(data.euler_factors);
+            let models = new Map((data.prime_coordinate_models || []).map(model => [model.prime, model]));
+            for (let [p, model] of models) {
+                byPrime.set(p, model.euler_factors);
+                if (model.infinity_euler_factor) infinity.set(p, ["infinity", ...model.infinity_euler_factor]);
+                else infinity.delete(p);
+            }
             for (let p of infinity.keys()) if (!byPrime.has(p)) byPrime.set(p, []);
             let blocks = [...byPrime].sort(([a], [b]) => a-b);
             let primes = blocks.map(([p, entries]) => [p, infinity.has(p) ? [...entries, infinity.get(p)] : entries]).filter(([, entries]) => entries.length).slice(0, 5);
+            for (let [p, model] of models) if (!primes.some(([q]) => q === p))
+                primes.push([p, infinity.has(p) ? [...model.euler_factors, infinity.get(p)] : model.euler_factors]);
+            primes.sort(([a], [b]) => a-b);
             output.innerHTML = `<p><a href="data/${escapeText(available.euler_factors)}" download>Download Euler factors</a></p>` +
                 `<label>Prime <select id="euler-prime">${primes.map(([p]) => `<option>${p}</option>`).join("")}</select></label>` +
                 `<div id="euler-table"></div><form id="euler-fibre-form"><label>${infinity.size ? "Fibre z (or infinity)" : "Rational fibre z"} <input id="euler-fibre" value="1/2"></label> <button>Show Euler factors</button></form><div id="euler-fibre-table"></div>`;
-            let table = (entries, perPrime = false) => '<table class="table"><thead><tr>' + (perPrime ? '<th>p</th>' : '') + '<th>z</th><th>Euler factor</th></tr></thead><tbody>' + entries.map(([p, entry]) =>
-                `<tr>${perPrime ? `<td>${p}</td>` : ""}<td>${entry[0] === "infinity" ? math("\\infty") : entry[0]}</td><td>${math(eulerTex(entry, p, data, factors, row.degtheta))}</td></tr>`).join("") + '</tbody></table>';
+            let table = (entries, perPrime = false) => '<table class="table"><thead><tr>' + (perPrime ? '<th>p</th>' : '') + '<th>Fibre</th><th>Euler factor</th></tr></thead><tbody>' + entries.map(([p, entry]) =>
+                `<tr>${perPrime ? `<td>${p}</td>` : ""}<td>${models.has(p) ? "w" : "z"}=${entry[0] === "infinity" ? math("\\infty") : entry[0]}</td><td>${math(eulerTex(entry, p, data, factors, row.degtheta))}</td></tr>`).join("") + '</tbody></table>';
+            let coordinates = entries => [...new Set(entries.map(([p]) => p))].filter(p => models.has(p))
+                .map(p => `<p>${math(`p=${p},\\qquad ${models.get(p).coordinate_tex}`)}</p>`).join("");
             let prime = output.querySelector("#euler-prime"), result = output.querySelector("#euler-table");
             function showPrime() {
                 let block = primes.find(([p]) => String(p) === prime.value);
-                result.innerHTML = table(block ? block[1].map(entry => [block[0], entry]) : []);
+                let entries = block ? block[1].map(entry => [block[0], entry]) : [];
+                result.innerHTML = coordinates(entries) + table(entries);
                 renderMath(result);
             }
             prime.addEventListener("change", showPrime);
@@ -147,23 +174,17 @@ function setupEuler(row, available) {
                 let target = output.querySelector("#euler-fibre-table");
                 try {
                     let input = output.querySelector("#euler-fibre").value.trim(), selected = [];
-                    if (input.toLowerCase() === "infinity" || input === "∞") {
-                        target.innerHTML = table([...infinity].map(([p, entry]) => [p, entry]), true);
-                        renderMath(target);
-                        return;
-                    }
-                    let fibre = rational(input);
+                    let fibre = input.toLowerCase() === "infinity" || input === "∞" ? null : rational(input);
                     for (let [p, entries] of blocks) {
-                        let mod = BigInt(p), denominator = (fibre.d % mod + mod) % mod;
-                        if (!denominator) {
+                        let value = fibreResidue(fibre, p, models.get(p)?.coordinate_map);
+                        if (value === "infinity") {
                             if (infinity.has(p)) selected.push([p, infinity.get(p)]);
                             continue;
                         }
-                        let value = Number(((fibre.n % mod + mod) % mod)*inverseMod(denominator, mod)%mod);
                         let entry = entries.find(item => item[0] === value);
                         if (entry) selected.push([p, entry]);
                     }
-                    target.innerHTML = table(selected, true);
+                    target.innerHTML = coordinates(selected) + table(selected, true);
                     renderMath(target);
                 } catch (error) { target.textContent = error.message; }
             });

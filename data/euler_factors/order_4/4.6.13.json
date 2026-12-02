@@ -9,10 +9,13 @@
     "b"
   ],
   "polynomial": "1+a*T+p*b*T^2+p^3*a*T^3+p^6*T^4",
-  "calculation_status": "partial",
+  "calculation_status": "complete_in_standard_prime_range",
   "source_operator": "4.3.19",
-  "calculation_note": "Pulled back from 4.3.19 along w=5*z^2/(1-50*z)^2. The p-adic Frobenius structure is the pullback of the parent's structure. A calculation using the log_p(5)/2 term is stable at orders 45p and 60p, agrees at ten fibres modulo 13 and supplies an additional fibre. Primes 2, 3 and 5 and uncovered fibres are omitted.",
   "euler_factors": [
+    [
+      5,
+      []
+    ],
     [
       7,
       [
@@ -125178,5 +125181,24 @@
         ]
       ]
     ]
+  ],
+  "prime_reduction_maps": [
+    {
+      "prime": 5,
+      "target_operator": "4.3.19",
+      "coordinate_map": {
+        "numerator": [
+          0,
+          0,
+          5
+        ],
+        "denominator": [
+          1,
+          -100,
+          2500
+        ]
+      },
+      "nonzero_residue_image": 0
+    }
   ]
 }

@@ -149005,5 +149005,37 @@
       -279454723,
       -1
     ]
+  ],
+  "prime_coordinate_models": [
+    {
+      "prime": 5,
+      "coordinate_map": {
+        "numerator": [
+          0,
+          25
+        ],
+        "denominator": [
+          25,
+          136
+        ]
+      },
+      "coordinate_tex": "w=\\frac{25z}{25+136z}",
+      "euler_factors": [
+        [
+          1,
+          11,
+          11,
+          -1
+        ],
+        [
+          3,
+          47,
+          119,
+          -1
+        ]
+      ],
+      "infinity_euler_factor": null,
+      "exterior_square_of": "4.13.16"
+    }
   ]
 }
