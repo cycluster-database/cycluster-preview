@@ -9,7 +9,7 @@
     "b"
   ],
   "polynomial": "1+a*T+p*b*T^2+p^3*a*T^3+p^6*T^4",
-  "calculation_status": "complete_in_standard_prime_range",
+  "calculation_status": "partial",
   "source_operator": "4.3.19",
   "euler_factors": [
     [
